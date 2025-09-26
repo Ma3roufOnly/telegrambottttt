@@ -1,0 +1,12 @@
+services:
+  - type: worker
+    name: telegram-scheduler-bot
+    env: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false  # set in Render dashboard or via Blueprint secrets
+      - key: TZ
+        value: Asia/Amman
